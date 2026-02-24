@@ -1,0 +1,566 @@
+/* ============================================
+   Shift Manager Styles
+   ============================================ */
+
+.shift-manager {
+  padding: 24px 20px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Header */
+.sm-header {
+  margin-bottom: 24px;
+}
+
+.sm-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333333;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sm-subtitle {
+  font-size: 24px;
+  color: #999999;
+}
+
+/* Preset list */
+.sm-list {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 8px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+.sm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.sm-item:last-child {
+  border-bottom: none;
+}
+
+.sm-item-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sm-item-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-item-icon {
+  font-size: 32px;
+}
+
+.sm-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sm-item-name {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.sm-item-time {
+  font-size: 22px;
+  color: #999999;
+}
+
+.sm-item-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.sm-action-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background-color: #f5f5f5;
+}
+
+.sm-action-btn:active {
+  opacity: 0.7;
+}
+
+.sm-edit-btn {
+  background-color: #ede7f6;
+}
+
+.sm-delete-btn {
+  background-color: #ffebee;
+}
+
+.sm-action-text {
+  font-size: 24px;
+  color: #7c4dff;
+  font-weight: 500;
+}
+
+.sm-delete-text {
+  color: #ef5350;
+}
+
+.sm-empty {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.sm-empty-text {
+  font-size: 26px;
+  color: #bdbdbd;
+}
+
+/* Add button */
+.sm-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.35);
+}
+
+.sm-add-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.sm-add-text {
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Editor panel */
+.sm-editor {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  animation: smSlideUp 0.3s ease;
+}
+
+@keyframes smSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sm-editor-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sm-editor-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Fields */
+.sm-field {
+  margin-bottom: 24px;
+}
+
+.sm-field-label {
+  font-size: 26px;
+  font-weight: 600;
+  color: #555555;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Name input */
+.sm-name-input-wrapper {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #e0e0e0;
+  padding: 0 20px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  transition: border-color 0.2s ease;
+}
+
+.sm-name-input-wrapper:focus-within {
+  border-color: #7c4dff;
+  background-color: #ffffff;
+}
+
+.sm-name-input {
+  width: 100%;
+  height: 100%;
+  font-size: 28px;
+  color: #333333;
+  background: transparent;
+}
+
+/* Color grid */
+.sm-color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sm-color-item {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.sm-color-item:active {
+  transform: scale(0.92);
+}
+
+.sm-color-item.active {
+  border-width: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sm-color-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.sm-color-check {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #7c4dff;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 50%;
+}
+
+/* Icon grid */
+.sm-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sm-icon-item {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background-color: #f8f9fa;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.sm-icon-item:active {
+  transform: scale(0.92);
+}
+
+.sm-icon-item.active {
+  background-color: #ede7f6;
+  border-color: #7c4dff;
+  box-shadow: 0 2px 8px rgba(124, 77, 255, 0.2);
+}
+
+.sm-icon-text {
+  font-size: 36px;
+}
+
+/* Preview */
+.sm-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+}
+
+.sm-preview-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-preview-icon {
+  font-size: 32px;
+}
+
+.sm-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sm-preview-name {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.sm-preview-time {
+  font-size: 22px;
+  color: #999999;
+}
+
+/* Editor actions */
+.sm-editor-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.sm-cancel-btn {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 12px;
+}
+
+.sm-cancel-btn:active {
+  background-color: #e0e0e0;
+}
+
+.sm-cancel-text {
+  font-size: 28px;
+  font-weight: 600;
+  color: #666666;
+}
+
+.sm-save-btn {
+  flex: 2;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.sm-save-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.sm-save-text {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Time type selection */
+.sm-time-type-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sm-time-type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+  border-radius: 12px;
+  background-color: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.sm-time-type-btn:active {
+  transform: scale(0.96);
+}
+
+.sm-time-type-btn.active {
+  background-color: #ede7f6;
+  border-color: #7c4dff;
+}
+
+.sm-time-type-text {
+  font-size: 26px;
+  color: #666666;
+  font-weight: 500;
+}
+
+.sm-time-type-btn.active .sm-time-type-text {
+  color: #7c4dff;
+  font-weight: 600;
+}
+
+/* Custom time section */
+.sm-time-custom {
+  animation: smSlideUp 0.25s ease;
+}
+
+/* Time presets chips */
+.sm-time-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sm-time-preset-chip {
+  padding: 12px 20px;
+  border-radius: 20px;
+  background-color: #f8f9fa;
+  border: 1.5px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.sm-time-preset-chip:active {
+  transform: scale(0.95);
+}
+
+.sm-time-preset-chip.active {
+  background-color: #ede7f6;
+  border-color: #7c4dff;
+}
+
+.sm-time-preset-text {
+  font-size: 24px;
+  color: #666666;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sm-time-preset-chip.active .sm-time-preset-text {
+  color: #7c4dff;
+  font-weight: 600;
+}
+
+/* Time picker row */
+.sm-time-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sm-time-picker-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-time-picker-label {
+  font-size: 22px;
+  color: #999999;
+  font-weight: 500;
+}
+
+.sm-time-picker-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #e0e0e0;
+}
+
+.sm-time-picker-value:active {
+  border-color: #7c4dff;
+  background-color: #ffffff;
+}
+
+.sm-time-picker-text {
+  font-size: 32px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.sm-time-picker-arrow {
+  font-size: 24px;
+  color: #999999;
+}
+
+.sm-time-separator {
+  font-size: 26px;
+  color: #999999;
+  margin-top: 24px;
+}
+
+/* Cross day toggle */
+.sm-cross-day-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.sm-toggle-switch {
+  width: 80px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: #e0e0e0;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.sm-toggle-switch.on {
+  background-color: #7c4dff;
+}
+
+.sm-toggle-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.sm-toggle-switch.on .sm-toggle-thumb {
+  transform: translateX(36px);
+}
+
+.sm-cross-day-label {
+  font-size: 24px;
+  color: #666666;
+}

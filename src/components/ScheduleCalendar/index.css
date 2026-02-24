@@ -1,0 +1,510 @@
+/* ============================================
+   Schedule Calendar Styles
+   ============================================ */
+
+.schedule-calendar {
+  padding: 24px 20px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Header */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.nav-btn {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.nav-btn:active {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.nav-btn-text {
+  font-size: 40px;
+  color: #ffffff;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.header-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-title-wrapper:active {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.header-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.header-arrow {
+  font-size: 28px;
+  color: #ffffff;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.header-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Year-Month Picker */
+.ym-picker-panel {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ym-picker-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ym-picker-year-arrow {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+}
+
+.ym-picker-year-arrow:active {
+  background-color: #e0e0e0;
+}
+
+.ym-picker-year-arrow-text {
+  font-size: 36px;
+  color: #666666;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.ym-picker-year-text {
+  font-size: 34px;
+  font-weight: 600;
+  color: #333333;
+  min-width: 120px;
+  text-align: center;
+}
+
+.ym-picker-month-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px;
+}
+
+.ym-picker-month-cell {
+  width: calc(25% - 12px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  border-radius: 12px;
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+}
+
+.ym-picker-month-cell:active {
+  transform: scale(0.95);
+}
+
+.ym-picker-month-cell.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.ym-picker-month-cell.active .ym-picker-month-text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ym-picker-month-cell.today {
+  border: 2px solid #7c4dff;
+  background-color: #ede7f6;
+}
+
+.ym-picker-month-cell.today .ym-picker-month-text {
+  color: #7c4dff;
+  font-weight: 600;
+}
+
+.ym-picker-month-text {
+  font-size: 28px;
+  color: #555555;
+  font-weight: 500;
+}
+
+/* Weekday Row */
+.weekday-row {
+  display: flex;
+  padding: 16px 0;
+  margin-bottom: 8px;
+}
+
+.weekday-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.weekday-text {
+  font-size: 24px;
+  color: #999999;
+  font-weight: 500;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 12px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Day Cell */
+.day-cell {
+  width: calc(100% / 7);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 0;
+  min-height: 120px;
+  position: relative;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.day-cell.empty {
+  min-height: 120px;
+}
+
+.day-cell:active {
+  background-color: #f0f0f0;
+}
+
+.day-cell.selected {
+  background-color: #ede7f6;
+  box-shadow: inset 0 0 0 2px #7c4dff;
+}
+
+.day-cell.today .day-number {
+  background-color: #7c4dff;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+}
+
+.day-number {
+  font-size: 28px;
+  color: #333333;
+  font-weight: 500;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+}
+
+/* Shift Badge */
+.shift-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.shift-badge-text {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Shift Label */
+.shift-label {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Shift Time on calendar cell */
+.shift-time {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-top: 1px;
+}
+
+/* Shift Popup Overlay */
+.shift-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shift Popup */
+.shift-popup {
+  width: 100%;
+  max-height: 70vh;
+  background-color: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 32px 24px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: slideUpPopup 0.3s ease;
+}
+
+@keyframes slideUpPopup {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Popup Header */
+.shift-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.shift-popup-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Close Button */
+.shift-popup-close {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.shift-popup-close:active {
+  background-color: #e0e0e0;
+}
+
+.shift-popup-close-text {
+  font-size: 28px;
+  color: #999999;
+  line-height: 1;
+}
+
+/* Shift Options */
+.shift-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.shift-option-card {
+  width: calc(33.33% - 12px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  border-radius: 16px;
+  border: 2px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.shift-option-card:active {
+  transform: scale(0.96);
+}
+
+.shift-option-card.active {
+  border-width: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.shift-option-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.shift-option-label {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.shift-option-time {
+  font-size: 20px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* Empty hint in shift panel */
+.shift-empty-hint {
+  padding: 32px 0;
+  text-align: center;
+}
+
+.shift-empty-hint-text {
+  font-size: 26px;
+  color: #bdbdbd;
+}
+
+/* Legend */
+.legend {
+  margin-top: 24px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.legend-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.legend-header-text {
+  font-size: 26px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.legend-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -6px;
+}
+
+.legend-card {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 6px;
+}
+
+.legend-card-inner {
+  display: flex;
+  align-items: stretch;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.legend-card-bar {
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.legend-card-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.legend-card-icon {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.legend-card-name {
+  font-size: 24px;
+  font-weight: 500;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-card-time {
+  font-size: 20px;
+  color: #999999;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
